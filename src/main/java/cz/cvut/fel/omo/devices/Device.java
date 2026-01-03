@@ -1,23 +1,19 @@
 package cz.cvut.fel.omo.devices;
 
 import cz.cvut.fel.omo.domain.Placeable;
-import cz.cvut.fel.omo.domain.Room;
 import cz.cvut.fel.omo.domain.Visitable;
-import cz.cvut.fel.omo.reports.HouseVisitor;
+import cz.cvut.fel.omo.events.EventListener;
 
-public class Device implements Visitable, Placeable {
-    @Override
-    public void setRoom(Room room) {
+public interface Device extends Placeable, Visitable {
+    long getId();
 
-    }
+    String getName();
 
-    @Override
-    public Room getRoom() {
-        return null;
-    }
+    boolean hasContent();
 
-    @Override
-    public void accept(HouseVisitor visitor) {
-        visitor.visit(this);
-    }
+    ConsumptionProfile getConsumptionProfile();
+
+    void subscribe(EventListener listener);
+
+    DeviceState getState();
 }
