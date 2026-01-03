@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo;
 
+import cz.cvut.fel.omo.automation.PowerOutageShutdown;
 import cz.cvut.fel.omo.automation.RestockListener;
 import cz.cvut.fel.omo.automation.WindAutoCloser;
 import cz.cvut.fel.omo.domain.House;
@@ -14,6 +15,7 @@ public final class SmartHomeWiring {
         bus.subscribe(log::append);
         bus.subscribe(new WindAutoCloser(house));
         bus.subscribe(new RestockListener(house));
+        bus.subscribe(new PowerOutageShutdown(house));
         return bus;
     }
 }
