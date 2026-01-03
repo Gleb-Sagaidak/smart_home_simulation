@@ -5,18 +5,16 @@ public class DefaultDeviceFactory implements DeviceFactory {
     @Override
     public Device createDevice(DeviceKind kind, String name) {
         ConsumptionProfile profile = getProfile(kind);
-        boolean isEssential = isEssential(kind);
-
-        return new AbstractDevice(name, profile, isEssential) {
-            @Override
-            public String toString() {
-                return kind + " (" + name + ")";
-            }
+        return switch (kind) {
+            case FRIDGE -> new Fridge(name, profile);
+            case TV -> new TV(name, profile);
+            case THERMOSTAT -> new Thermostat(name, profile);
+            case VACUUM_CLEANER -> new VacuumCleaner(name, profile); // Важно: тут будет своя логика состояний
+            case WINDOW -> new Window(name, profile);
+            case DISH_WASHER -> new Dishwasher(name, profile);
+            case IRRIGATION_SYSTEM -> new IrrigationSystem(name, profile);
+            case AIR_PURIFIER -> new AirPurifier(name, profile);
         };
-    }
-
-    private boolean isEssential(DeviceKind kind) {
-        return kind == DeviceKind.FRIDGE || kind == DeviceKind.THERMOSTAT;
     }
 
     private ConsumptionProfile getProfile(DeviceKind kind) {
@@ -29,7 +27,6 @@ public class DefaultDeviceFactory implements DeviceFactory {
 
             case DISH_WASHER -> new ConsumptionProfile(ConsumptionType.WATER, "liters", 12.0);
             case IRRIGATION_SYSTEM -> new ConsumptionProfile(ConsumptionType.WATER, "liters", 20.0);
-
             case WINDOW -> new ConsumptionProfile(ConsumptionType.ELECTRICITY, "kWh", 0.0);
         };
     }
