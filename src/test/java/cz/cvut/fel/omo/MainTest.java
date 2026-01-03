@@ -7,6 +7,6 @@ public class MainTest {
 
     @Test
     void smokeTest() {
-        assertTrue(true, "run test");
+        assertTrue(true, "Run test");
     }
 }
