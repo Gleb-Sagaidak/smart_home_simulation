@@ -1,6 +1,8 @@
 package cz.cvut.fel.omo.devices;
 
+import cz.cvut.fel.omo.devices.states.IdleState;
 import cz.cvut.fel.omo.domain.Room;
+import cz.cvut.fel.omo.events.Event;
 import cz.cvut.fel.omo.events.EventListener;
 import cz.cvut.fel.omo.people.Person;
 import cz.cvut.fel.omo.reports.HouseVisitor;
@@ -16,19 +18,47 @@ public abstract class AbstractDevice implements Device {
     protected ConsumptionProfile consumption;
     protected boolean essential;
     protected Set<EventListener> listeners = new HashSet<>();
-    protected DeviceState state;
+    protected DeviceState state = new IdleState();
+    protected Documentation documentation;
+
+    private static long idCounter = 0;
 
     protected AbstractDevice(String name, ConsumptionProfile consumption, boolean essential) {
         this.id = generateId();
         this.name = Objects.requireNonNull(name);
         this.consumption = Objects.requireNonNull(consumption);
         this.essential = essential;
+        this.documentation = new Documentation("Manual for " + name);
     }
-
-    private static long idCounter = 0;
 
     private static synchronized long generateId() {
         return ++idCounter;
+    }
+
+    public void turnOn() {
+        if (state != null) state.turnOn(this);
+    }
+
+    public void turnOff() {
+        if (state != null) state.turnOff(this);
+    }
+
+    public void breakDevice() {
+        if (state != null) state.breakDevice(this);
+    }
+
+    public void repair(Person person) {
+        if (state != null) state.repair(this);
+    }
+
+    public double consume() {
+        return state != null ? state.consume(this) : 0;
+    }
+
+    public void emitEvent(Event event) {
+        for (EventListener listener : listeners) {
+            listener.onEvent(event);
+        }
     }
 
     @Override
@@ -41,9 +71,7 @@ public abstract class AbstractDevice implements Device {
     public ConsumptionProfile getConsumptionProfile() { return consumption; }
 
     @Override
-    public boolean hasContent() {
-        return false;
-    }
+    public boolean hasContent() { return false; }
 
     @Override
     public void subscribe(EventListener listener) {
