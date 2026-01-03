@@ -3,11 +3,12 @@ package cz.cvut.fel.omo.people;
 import cz.cvut.fel.omo.domain.Placeable;
 import cz.cvut.fel.omo.domain.Room;
 import cz.cvut.fel.omo.domain.Visitable;
+import cz.cvut.fel.omo.reports.HouseVisitor;
 
 import java.util.Objects;
 import java.util.UUID;
 
-public class Person implements Placeable{
+public class Person implements Placeable, Visitable {
     private final UUID id;
     private final String name;
     private Room room;
@@ -15,6 +16,14 @@ public class Person implements Placeable{
     public Person(UUID id, String name) {
         this.id = Objects.requireNonNull(id);
         this.name = Objects.requireNonNull(name);
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
     }
 
     @Override
@@ -25,5 +34,23 @@ public class Person implements Placeable{
     @Override
     public Room getRoom() {
         return room;
+    }
+
+    @Override
+    public void accept(HouseVisitor visitor) {
+        visitor.visit(this);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Person person = (Person) o;
+        return Objects.equals(id, person.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id);
     }
 }
