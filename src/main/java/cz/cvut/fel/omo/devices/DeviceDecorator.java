@@ -56,4 +56,6 @@ public abstract class DeviceDecorator implements Device {
     public void subscribe(EventListener listener) { decoratedDevice.subscribe(listener); }
     @Override
     public void accept(HouseVisitor visitor) { decoratedDevice.accept(visitor); }
+    @Override
+    public boolean isEssential() { return decoratedDevice.isEssential();}
 }
