@@ -27,4 +27,6 @@ public interface Device {
 
     void subscribe(EventListener listener);
     void accept(HouseVisitor visitor);
+
+    boolean isEssential();
 }

@@ -55,11 +55,15 @@ public abstract class AbstractDevice implements Device {
         return state != null ? state.consume(this) : 0;
     }
 
+
     public void emitEvent(Event event) {
         for (EventListener listener : listeners) {
             listener.onEvent(event);
         }
     }
+
+    @Override
+    public boolean isEssential() {return essential;}
 
     @Override
     public long getId() { return id; }
