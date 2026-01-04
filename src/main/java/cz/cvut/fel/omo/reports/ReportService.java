@@ -21,7 +21,7 @@ public final class ReportService {
 
         HouseVisitor visitor = createVisitor(type, context.getEventStorage());
 
-        context.getHouse().accept(visitor); 
+        context.getHouse().accept(visitor);
 
         Report report = buildReport(type, visitor);
 
