@@ -1,0 +1,153 @@
+{
+  "floors": [
+    {
+      "level": 0,
+      "rooms": [
+        {
+          "name": "Backyard",
+          "type": "YARD"
+        },
+        {
+          "name": "Kitchen",
+          "type": "KITCHEN"
+        },
+        {
+          "name": "Living Room",
+          "type": "LIVING_ROOM"
+        }
+      ]
+    },
+    {
+      "level": 1,
+      "rooms": [
+        {
+          "name": "Master Bedroom",
+          "type": "BEDROOM"
+        },
+        {
+          "name": "Kids Room",
+          "type": "BEDROOM"
+        },
+        {
+          "name": "Bathroom",
+          "type": "TOILET"
+        }
+      ]
+    }
+  ],
+  "devices": [
+    {
+      "kind": "FRIDGE",
+      "name": "Samsung Fridge",
+      "floor": 0,
+      "room": "Kitchen",
+      "initialStock": 20
+    },
+    {
+      "kind": "DISH_WASHER",
+      "name": "Bosch Dishwasher",
+      "floor": 0,
+      "room": "Kitchen"
+    },
+    {
+      "kind": "TV",
+      "name": "Living Room TV",
+      "floor": 0,
+      "room": "Living Room"
+    },
+    {
+      "kind": "THERMOSTAT",
+      "name": "Smart Thermostat",
+      "floor": 0,
+      "room": "Living Room"
+    },
+    {
+      "kind": "VACUUM_CLEANER",
+      "name": "Dyson",
+      "floor": 0,
+      "room": "Living Room"
+    },
+    {
+      "kind": "WINDOW",
+      "name": "Living Room Window",
+      "floor": 0,
+      "room": "Living Room"
+    },
+    {
+      "kind": "IRRIGATION_SYSTEM",
+      "name": "Garden Sprinkler",
+      "floor": 0,
+      "room": "Backyard"
+    },
+    {
+      "kind": "AIR_PURIFIER",
+      "name": "Bedroom Air Purifier",
+      "floor": 1,
+      "room": "Master Bedroom"
+    },
+    {
+      "kind": "WINDOW",
+      "name": "Bedroom Window",
+      "floor": 1,
+      "room": "Master Bedroom"
+    },
+    {
+      "kind": "TV",
+      "name": "Kids TV",
+      "floor": 1,
+      "room": "Kids Room"
+    }
+  ],
+  "people": [
+    {
+      "name": "Anna (Mother)",
+      "floor": 0,
+      "room": "Kitchen"
+    },
+    {
+      "name": "John (Father)",
+      "floor": 0,
+      "room": "Living Room"
+    },
+    {
+      "name": "Tom (Son)",
+      "floor": 1,
+      "room": "Kids Room"
+    },
+    {
+      "name": "Emma (Daughter)",
+      "floor": 1,
+      "room": "Kids Room"
+    },
+    {
+      "name": "George (Grandpa)",
+      "floor": 0,
+      "room": "Living Room"
+    },
+    {
+      "name": "Mary (Grandma)",
+      "floor": 1,
+      "room": "Master Bedroom"
+    }
+  ],
+  "sportEquipment": [
+    {
+      "type": "Ball",
+      "name": "Soccer Ball",
+      "floor": 0,
+      "room": "Backyard"
+    },
+    {
+      "type": "Bike",
+      "name": "Mountain Bike",
+      "floor": 0,
+      "room": "Backyard"
+    },
+    {
+      "type": "SkippingRope",
+      "name": "Jump Rope",
+      "floor": 0,
+      "room": "Backyard"
+    }
+  ]
+}
