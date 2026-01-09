@@ -100,32 +100,38 @@
   ],
   "people": [
     {
-      "name": "Anna (Mother)",
+      "name": "Ann",
+      "role": "MOTHER",
       "floor": 0,
       "room": "Kitchen"
     },
     {
-      "name": "John (Father)",
+      "name": "John",
+      "role": "FATHER",
       "floor": 0,
       "room": "Living Room"
     },
     {
-      "name": "Tom (Son)",
+      "name": "Tom",
+      "role": "SON",
       "floor": 1,
       "room": "Kids Room"
     },
     {
-      "name": "Emma (Daughter)",
+      "name": "Emma",
+      "role": "DAUGHTER",
       "floor": 1,
       "room": "Kids Room"
     },
     {
-      "name": "George (Grandpa)",
+      "name": "George",
+      "role": "GRANDPA",
       "floor": 0,
       "room": "Living Room"
     },
     {
-      "name": "Mary (Grandma)",
+      "name": "Mary",
+      "role": "GRANDMA",
       "floor": 1,
       "room": "Master Bedroom"
     }

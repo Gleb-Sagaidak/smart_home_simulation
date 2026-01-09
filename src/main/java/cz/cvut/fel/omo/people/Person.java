@@ -12,10 +12,12 @@ public class Person implements Placeable, Visitable {
     private final UUID id;
     private final String name;
     private Room room;
+    private final Role role;
 
-    public Person(UUID id, String name) {
+    public Person(UUID id, String name, Role role) {
         this.id = Objects.requireNonNull(id);
         this.name = Objects.requireNonNull(name);
+        this.role = Objects.requireNonNull(role);
     }
 
     public UUID getId() {
@@ -25,6 +27,7 @@ public class Person implements Placeable, Visitable {
     public String getName() {
         return name;
     }
+    public Role getRole() { return role; }
 
     @Override
     public void setRoom(Room room) {
@@ -40,6 +43,7 @@ public class Person implements Placeable, Visitable {
     public void accept(HouseVisitor visitor) {
         visitor.visit(this);
     }
+
 
     @Override
     public boolean equals(Object o) {
