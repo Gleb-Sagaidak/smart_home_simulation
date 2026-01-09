@@ -49,7 +49,7 @@ public final class ConsumptionByRoomVisitor implements HouseVisitor {
         if (currentRoomLabel == null) return;
 
         ConsumptionProfile p = device.getConsumptionProfile();
-        double c = device.consume();
+        double c = device.getTotalConsumption();
 
         sums.get(currentRoomLabel).merge(p.getType(), c, Double::sum);
         units.get(currentRoomLabel).putIfAbsent(p.getType(), p.getUnit());

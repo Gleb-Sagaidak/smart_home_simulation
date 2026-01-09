@@ -7,6 +7,11 @@ public class MeteringDecorator extends DeviceDecorator {
     }
 
     @Override
+    public double getTotalConsumption() {
+        return getTotalConsumption();
+    }
+
+    @Override
     public double consume() {
         double consumption = super.consume();
         if (consumption > 0) {
@@ -14,4 +19,5 @@ public class MeteringDecorator extends DeviceDecorator {
         }
         return consumption;
     }
+
 }

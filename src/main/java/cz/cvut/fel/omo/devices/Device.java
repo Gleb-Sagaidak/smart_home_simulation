@@ -19,6 +19,8 @@ public interface Device {
     Room getRoom();
     void setRoom(Room room);
 
+    double getTotalConsumption();
+
     void turnOn();
     void turnOff();
     void breakDevice();

@@ -12,7 +12,9 @@ import cz.cvut.fel.omo.domain.Floor;
 import cz.cvut.fel.omo.domain.Room;
 import cz.cvut.fel.omo.domain.RoomType;
 import cz.cvut.fel.omo.people.Person;
+import cz.cvut.fel.omo.people.Role;
 
+import javax.print.DocFlavor;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -132,10 +134,11 @@ public final class DemoConfigLoader {
             for (JsonNode personNode : root.get("people")) {
                 try {
                     String name = personNode.get("name").asText();
+                    String role = personNode.get("role").asText();
                     int floorLevel = personNode.get("floor").asInt();
                     String roomName = personNode.get("room").asText();
 
-                    Person person = new Person(UUID.randomUUID(), name);
+                    Person person = new Person(UUID.randomUUID(), name, Role.valueOf(role));
 
                     String roomKey = floorLevel + ":" + roomName;
                     Room room = roomMap.get(roomKey);

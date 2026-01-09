@@ -1,0 +1,9 @@
+Consumption by room
+Consumption by room:
+0:Backyard (YARD) -> WATER: 15660,000 liters
+0:Kitchen (KITCHEN) -> ELECTRICITY: 0,000 kWh
+0:Kitchen (KITCHEN) -> WATER: 7836,000 liters
+0:Living Room (LIVING_ROOM) -> ELECTRICITY: 119,140 kWh
+1:Bathroom (TOILET) -> (no devices)
+1:Kids Room (BEDROOM) -> ELECTRICITY: 63,800 kWh
+1:Master Bedroom (BEDROOM) -> ELECTRICITY: 24,690 kWh

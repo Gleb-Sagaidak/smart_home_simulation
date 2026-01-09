@@ -1,0 +1,13 @@
+Events by device
+Events by device:
+#1 Samsung Fridge (room: Kitchen)
+  - FRIDGE_EMPTY -> 148
+  - DEVICE_ERROR -> 1
+#4 Smart Thermostat (room: Living Room)
+  - DEVICE_ERROR -> 2
+#6 Living Room Window (room: Living Room)
+  - WINDOW_OPENED -> 1
+#8 Bedroom Air Purifier (room: Master Bedroom)
+  - LOW_BATTERY -> 1
+#9 Bedroom Window (room: Master Bedroom)
+  - WINDOW_OPENED -> 1

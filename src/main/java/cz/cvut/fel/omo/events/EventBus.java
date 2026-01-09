@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.events;
 
+import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CopyOnWriteArraySet;
@@ -8,7 +9,7 @@ import java.util.logging.Logger;
 
 public class EventBus {
     private static final Logger LOG = Logger.getLogger(EventBus.class.getName());
-    private final Set<EventListener> subscribers = new CopyOnWriteArraySet<>();
+    private final Set<EventListener> subscribers = new HashSet<>();
 
     public void subscribe(EventListener listener) {
         Objects.requireNonNull(listener, "listener");
