@@ -33,7 +33,7 @@ public class IdleState implements DeviceState {
 
     @Override
     public double consume(AbstractDevice device) {
-        return 0.1;
+        return device.getConsumptionProfile().getPerTick();
     }
 
     @Override

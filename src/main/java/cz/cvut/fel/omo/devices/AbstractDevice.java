@@ -20,6 +20,8 @@ public abstract class AbstractDevice implements Device {
     protected Set<EventListener> listeners = new HashSet<>();
     protected DeviceState state = new IdleState();
     protected Documentation documentation;
+    protected double totalConsumption = 0;
+    protected boolean poweredOn = false;
 
     private static long idCounter = 0;
 
@@ -36,11 +38,15 @@ public abstract class AbstractDevice implements Device {
     }
 
     public void turnOn() {
+        poweredOn = true;
         if (state != null) state.turnOn(this);
     }
 
     public void turnOff() {
         if (state != null) state.turnOff(this);
+        if (state instanceof cz.cvut.fel.omo.devices.states.IdleState) {
+            poweredOn = false;
+        }
     }
 
     public void breakDevice() {
@@ -52,9 +58,15 @@ public abstract class AbstractDevice implements Device {
     }
 
     public double consume() {
-        return state != null ? state.consume(this) : 0;
+        if (!poweredOn) return 0.0;
+        double c = state != null ? state.consume(this) : consumption.getPerTick();
+        totalConsumption += c;
+        return c;
     }
-
+    @Override
+    public double getTotalConsumption() {
+        return totalConsumption;
+    }
 
     public void emitEvent(Event event) {
         for (EventListener listener : listeners) {

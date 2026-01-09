@@ -9,6 +9,11 @@ public class LoggingDecorator extends DeviceDecorator {
     }
 
     @Override
+    public double getTotalConsumption() {
+        return getTotalConsumption();
+    }
+
+    @Override
     public void turnOn() {
         System.out.println("[LOG] Device '" + getName() + "' is turning ON...");
         super.turnOn();

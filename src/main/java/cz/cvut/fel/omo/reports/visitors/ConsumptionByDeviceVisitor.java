@@ -41,7 +41,7 @@ public final class ConsumptionByDeviceVisitor implements HouseVisitor {
     @Override
     public void visit(Device device) {
         ConsumptionProfile p = device.getConsumptionProfile();
-        double c = device.consume();
+        double c = device.getTotalConsumption();
         String roomName = (currentRoom != null) ? currentRoom.getName() : "unknown";
 
         rows.add(new Row(device.getId(), device.getName(), roomName, p.getType().name(), p.getUnit(), c));

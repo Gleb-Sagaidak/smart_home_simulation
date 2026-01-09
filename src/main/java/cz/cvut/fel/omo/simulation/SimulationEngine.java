@@ -62,6 +62,10 @@ public final class SimulationEngine {
             for (Person person : people) {
                 simulatePersonTick(person, devices);
             }
+
+            for (Device d : devices) {
+                d.consume();
+            }
         }
     }
 
