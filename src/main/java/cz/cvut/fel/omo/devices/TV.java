@@ -8,7 +8,7 @@ public class TV extends AbstractDevice {
     private int volume = 10;
 
     public TV(String name, ConsumptionProfile consumption) {
-        super(name, consumption, false);
+        super(name, consumption, false, DeviceKind.TV);
     }
 
     @Override

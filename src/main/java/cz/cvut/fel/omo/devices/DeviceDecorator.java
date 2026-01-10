@@ -42,6 +42,9 @@ public abstract class DeviceDecorator implements Device {
     public long getId() { return decoratedDevice.getId(); }
     @Override
     public String getName() { return decoratedDevice.getName(); }
+
+    @Override
+    public DeviceKind getKind() { return decoratedDevice.getKind(); }
     @Override
     public boolean hasContent() { return decoratedDevice.hasContent(); }
     @Override

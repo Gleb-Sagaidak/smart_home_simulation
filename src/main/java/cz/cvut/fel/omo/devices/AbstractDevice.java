@@ -24,13 +24,15 @@ public abstract class AbstractDevice implements Device {
     protected boolean poweredOn = false;
 
     private static long idCounter = 0;
+    private final DeviceKind kind;
 
-    protected AbstractDevice(String name, ConsumptionProfile consumption, boolean essential) {
+    protected AbstractDevice(String name, ConsumptionProfile consumption, boolean essential, DeviceKind kind) {
         this.id = generateId();
         this.name = Objects.requireNonNull(name);
         this.consumption = Objects.requireNonNull(consumption);
         this.essential = essential;
         this.documentation = new Documentation("Manual for " + name);
+        this.kind = kind;
     }
 
     private static synchronized long generateId() {
@@ -72,6 +74,10 @@ public abstract class AbstractDevice implements Device {
         for (EventListener listener : listeners) {
             listener.onEvent(event);
         }
+    }
+    @Override
+    public DeviceKind getKind() {
+        return kind;
     }
 
     @Override

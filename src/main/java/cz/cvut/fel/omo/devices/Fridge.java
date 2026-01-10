@@ -2,7 +2,7 @@ package cz.cvut.fel.omo.devices;
 
 public class Fridge extends AbstractDevice {
     public Fridge(String name, ConsumptionProfile consumption) {
-        super(name, consumption, true);
+        super(name, consumption, true, DeviceKind.FRIDGE);
     }
 
     private int stock = 0;

@@ -9,6 +9,7 @@ public interface Device {
     long getId();
 
     String getName();
+    DeviceKind getKind();
 
     boolean hasContent();
 
