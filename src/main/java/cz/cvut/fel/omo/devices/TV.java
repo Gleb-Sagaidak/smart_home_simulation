@@ -1,5 +1,7 @@
 package cz.cvut.fel.omo.devices;
 
+import cz.cvut.fel.omo.devices.actions.Action;
+import cz.cvut.fel.omo.devices.actions.TvAction;
 import cz.cvut.fel.omo.people.Person;
 
 public class TV extends AbstractDevice {
@@ -8,7 +10,7 @@ public class TV extends AbstractDevice {
     private int volume = 10;
 
     public TV(String name, ConsumptionProfile consumption) {
-        super(name, consumption, false);
+        super(name, consumption, false, DeviceKind.TV);
     }
 
     @Override
@@ -24,7 +26,7 @@ public class TV extends AbstractDevice {
                     turnOff();
                 }
                 case SET_CHANNEL -> {
-                    channel++; // Упрощенная логика: просто следующий канал
+                    channel++;
                     System.out.println(name + ": Channel set to " + channel);
                 }
                 case SET_VOLUME -> {
@@ -33,7 +35,7 @@ public class TV extends AbstractDevice {
                 }
             }
         } else {
-            super.perform(action, by);
+            throw new IllegalArgumentException("Unsupported action for TV: " + action);
         }
     }
 }

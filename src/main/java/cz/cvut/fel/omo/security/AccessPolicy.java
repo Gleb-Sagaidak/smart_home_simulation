@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.security;
 
-import cz.cvut.fel.omo.devices.Action;
+import cz.cvut.fel.omo.devices.actions.Action;
 import cz.cvut.fel.omo.devices.DeviceKind;
 import cz.cvut.fel.omo.people.Role;
 

@@ -1,5 +1,7 @@
 package cz.cvut.fel.omo.devices;
 
+import cz.cvut.fel.omo.devices.factories.DefaultDeviceFactory;
+import cz.cvut.fel.omo.devices.factories.DeviceFactory;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

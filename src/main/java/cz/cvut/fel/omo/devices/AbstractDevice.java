@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.devices;
 
+import cz.cvut.fel.omo.devices.actions.Action;
 import cz.cvut.fel.omo.devices.states.IdleState;
 import cz.cvut.fel.omo.domain.Room;
 import cz.cvut.fel.omo.events.Event;
@@ -21,14 +22,18 @@ public abstract class AbstractDevice implements Device {
     protected DeviceState state = new IdleState();
     protected double totalConsumption = 0;
     protected boolean poweredOn = false;
+    protected Documentation documentation;
 
     private static long idCounter = 0;
+    private final DeviceKind kind;
 
-    protected AbstractDevice(String name, ConsumptionProfile consumption, boolean essential) {
+    protected AbstractDevice(String name, ConsumptionProfile consumption, boolean essential, DeviceKind kind) {
         this.id = generateId();
         this.name = Objects.requireNonNull(name);
         this.consumption = Objects.requireNonNull(consumption);
         this.essential = essential;
+        this.documentation = new Documentation("Manual for " + name);
+        this.kind = kind;
     }
 
     private static synchronized long generateId() {
@@ -71,6 +76,10 @@ public abstract class AbstractDevice implements Device {
             listener.onEvent(event);
         }
     }
+    @Override
+    public DeviceKind getKind() {
+        return kind;
+    }
 
     @Override
     public boolean isEssential() {return essential;}
@@ -111,30 +120,25 @@ public abstract class AbstractDevice implements Device {
         notifyListeners();
     }
 
-    public void perform(Action a, Person by) {
-        if (a instanceof DeviceAction deviceAction) {
-            switch (deviceAction) {
-                case TURN_ON -> {
-                    System.out.println(getName() + " receiving TURN_ON command.");
-                    turnOn();
-                }
-                case TURN_OFF -> {
-                    System.out.println(getName() + " receiving TURN_OFF command.");
-                    turnOff();
-                }
-                case BREAK_DEVICE -> {
-                    System.out.println(getName() + " is breaking down!");
-                    breakDevice();
-                }
-                case REPAIR -> {
-                    System.out.println(getName() + " repair requested by " + (by != null ? by.getName() : "System"));
-                    repair(by);
-                }
-                case CONSUME -> {
-                    System.out.println(getName() + ": generic consume action triggered (no effect in base device).");
-                }
+    @Override
+    public abstract void perform(Action action, Person by);
+
+    protected void performCommon(Action action, Person by) {
+        if (action instanceof Enum<?> e) {
+            switch (e.name()) {
+                case "BREAK_DEVICE" -> breakDevice();
+                case "REPAIR" -> repair(by);
+                case "CONSUME" -> consume();
+                default -> throw new IllegalArgumentException(
+                        "Unsupported action " + e.name() + " for " + getKind()
+                );
             }
+            return;
         }
+
+        throw new IllegalArgumentException(
+                "Unsupported action type: " + action.getClass().getName()
+        );
     }
 
     protected void notifyListeners() {
