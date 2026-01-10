@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.devices;
 
+import cz.cvut.fel.omo.devices.actions.Action;
 import cz.cvut.fel.omo.devices.states.IdleState;
 import cz.cvut.fel.omo.domain.Room;
 import cz.cvut.fel.omo.events.Event;
@@ -119,7 +120,25 @@ public abstract class AbstractDevice implements Device {
         notifyListeners();
     }
 
-    public void perform(Action a, Person by) {
+    @Override
+    public abstract void perform(Action action, Person by);
+
+    protected void performCommon(Action action, Person by) {
+        if (action instanceof Enum<?> e) {
+            switch (e.name()) {
+                case "BREAK_DEVICE" -> breakDevice();
+                case "REPAIR" -> repair(by);
+                case "CONSUME" -> consume();
+                default -> throw new IllegalArgumentException(
+                        "Unsupported action " + e.name() + " for " + getKind()
+                );
+            }
+            return;
+        }
+
+        throw new IllegalArgumentException(
+                "Unsupported action type: " + action.getClass().getName()
+        );
     }
 
     protected void notifyListeners() {

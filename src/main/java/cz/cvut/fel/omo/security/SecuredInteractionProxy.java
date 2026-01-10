@@ -1,12 +1,9 @@
 package cz.cvut.fel.omo.security;
 
-import cz.cvut.fel.omo.devices.AbstractDevice;
-import cz.cvut.fel.omo.devices.Action;
-import cz.cvut.fel.omo.devices.Device;
-import cz.cvut.fel.omo.devices.DeviceKind;
+import cz.cvut.fel.omo.devices.*;
+import cz.cvut.fel.omo.devices.actions.Action;
 import cz.cvut.fel.omo.people.Person;
 import cz.cvut.fel.omo.people.Role;
-import java.lang.reflect.Field;
 import java.util.Objects;
 
 
@@ -61,16 +58,7 @@ public final class SecuredInteractionProxy {
         Objects.requireNonNull(by, "by");
 
         access.check(role, deviceKind, action);
-
-        Device root = unwrapDecorators(device);
-        if (root instanceof AbstractDevice ad) {
-            ad.perform(action, by);
-            return;
-        }
-
-        throw new IllegalArgumentException(
-                "Device does not support perform(Action, Person): " + root.getClass().getName()
-        );
+        device.perform(action, by);
     }
 
     private static void require(Role role, DeviceKind deviceKind, Device device) {
@@ -81,34 +69,9 @@ public final class SecuredInteractionProxy {
 
     private static Device unwrapDecorators(Device device) {
         Device current = device;
-
-        while (true) {
-            Field f = findField(current.getClass(), "decoratedDevice");
-            if (f == null) return current;
-
-            try {
-                f.setAccessible(true);
-                Object inner = f.get(current);
-                if (inner instanceof Device innerDevice) {
-                    current = innerDevice;
-                    continue;
-                }
-                return current;
-            } catch (IllegalAccessException e) {
-                return current;
-            }
+        while (current instanceof DeviceDecorator decorator) {
+            current = decorator.getDecoratedDevice();
         }
-    }
-
-    private static Field findField(Class<?> type, String fieldName) {
-        Class<?> c = type;
-        while (c != null) {
-            try {
-                return c.getDeclaredField(fieldName);
-            } catch (NoSuchFieldException ignored) {
-                c = c.getSuperclass();
-            }
-        }
-        return null;
+        return current;
     }
 }

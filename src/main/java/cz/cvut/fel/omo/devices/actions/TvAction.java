@@ -1,4 +1,4 @@
-package cz.cvut.fel.omo.devices;
+package cz.cvut.fel.omo.devices.actions;
 
 public enum TvAction implements Action {
     TURN_ON,

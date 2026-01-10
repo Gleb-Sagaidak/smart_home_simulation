@@ -1,6 +1,6 @@
 package cz.cvut.fel.omo.simulation;
 
-import cz.cvut.fel.omo.devices.Action;
+import cz.cvut.fel.omo.devices.actions.Action;
 import cz.cvut.fel.omo.devices.Device;
 import cz.cvut.fel.omo.devices.sports.SportEquipment;
 import cz.cvut.fel.omo.people.Person;

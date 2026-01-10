@@ -1,6 +1,8 @@
 package cz.cvut.fel.omo.api;
 
 import cz.cvut.fel.omo.devices.*;
+import cz.cvut.fel.omo.devices.actions.Action;
+import cz.cvut.fel.omo.devices.factories.DeviceFactory;
 import cz.cvut.fel.omo.devices.sports.SportEquipment;
 import cz.cvut.fel.omo.devices.sports.SportEquipmentPool;
 import cz.cvut.fel.omo.domain.*;
@@ -11,7 +13,6 @@ import cz.cvut.fel.omo.reports.ReportContext;
 import cz.cvut.fel.omo.reports.ReportService;
 import cz.cvut.fel.omo.reports.ReportType;
 import cz.cvut.fel.omo.security.AccessControlService;
-import cz.cvut.fel.omo.security.AccessPolicy;
 import cz.cvut.fel.omo.security.SecuredInteractionProxy;
 
 import java.io.IOException;

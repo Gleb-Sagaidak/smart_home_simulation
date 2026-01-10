@@ -2,6 +2,7 @@ package cz.cvut.fel.omo.simulation;
 
 import cz.cvut.fel.omo.api.SmartHomeAPI;
 import cz.cvut.fel.omo.devices.*;
+import cz.cvut.fel.omo.devices.actions.TvAction;
 import cz.cvut.fel.omo.devices.sports.SportEquipment;
 import cz.cvut.fel.omo.domain.Floor;
 import cz.cvut.fel.omo.domain.Room;

@@ -1,5 +1,9 @@
 package cz.cvut.fel.omo.devices;
 
+import cz.cvut.fel.omo.devices.actions.Action;
+import cz.cvut.fel.omo.devices.actions.FridgeAction;
+import cz.cvut.fel.omo.people.Person;
+
 public class Fridge extends AbstractDevice {
     public Fridge(String name, ConsumptionProfile consumption) {
         super(name, consumption, true, DeviceKind.FRIDGE);
@@ -24,5 +28,19 @@ public class Fridge extends AbstractDevice {
 
     public int getStock() {
         return stock;
+    }
+
+    @Override
+    public void perform(Action action, Person by) {
+        if (action instanceof FridgeAction a) {
+            switch (a) {
+                case TURN_ON -> turnOn();
+                case TURN_OFF -> turnOff();
+                case CONSUME -> takeFood(1);
+                case RESTOCK -> restock(3);
+            }
+            return;
+        }
+        performCommon(action, by);
     }
 }

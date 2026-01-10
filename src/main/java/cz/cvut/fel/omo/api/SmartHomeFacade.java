@@ -1,8 +1,8 @@
 package cz.cvut.fel.omo.api;
 
 import cz.cvut.fel.omo.SmartHomeWiring;
-import cz.cvut.fel.omo.devices.DefaultDeviceFactory;
-import cz.cvut.fel.omo.devices.DeviceFactory;
+import cz.cvut.fel.omo.devices.factories.DefaultDeviceFactory;
+import cz.cvut.fel.omo.devices.factories.DeviceFactory;
 import cz.cvut.fel.omo.devices.sports.SportEquipmentPool;
 import cz.cvut.fel.omo.domain.House;
 import cz.cvut.fel.omo.events.EventBus;
