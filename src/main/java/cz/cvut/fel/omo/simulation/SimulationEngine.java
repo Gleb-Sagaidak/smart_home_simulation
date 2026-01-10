@@ -100,7 +100,7 @@ public final class SimulationEngine {
         int attempts = Math.min(10, devices.size());
         for (int i = 0; i < attempts; i++) {
             Device device = devices.get(random.nextInt(devices.size()));
-            DeviceKind kind = resolveKind(device);
+            DeviceKind kind = device.getKind();
 
             if (device instanceof TV tv) {
                 TvAction action = pickRandomTvAction();
@@ -163,20 +163,6 @@ public final class SimulationEngine {
             }
         }
         return devices;
-    }
-
-
-
-    private static DeviceKind resolveKind(Device device) {
-        if (device instanceof Fridge) return DeviceKind.FRIDGE;
-        if (device instanceof TV) return DeviceKind.TV;
-        if (device instanceof Thermostat) return DeviceKind.THERMOSTAT;
-        if (device instanceof VacuumCleaner) return DeviceKind.VACUUM_CLEANER;
-        if (device instanceof Window) return DeviceKind.WINDOW;
-        if (device instanceof Dishwasher) return DeviceKind.DISH_WASHER;
-        if (device instanceof IrrigationSystem) return DeviceKind.IRRIGATION_SYSTEM;
-        if (device instanceof AirPurifier) return DeviceKind.AIR_PURIFIER;
-        return DeviceKind.TV;
     }
 }
 
