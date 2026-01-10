@@ -27,7 +27,7 @@ public class DefaultDeviceFactory implements DeviceFactory {
     @Override
     public Device createDevice(DeviceKind kind, String name) {
         ConsumptionProfile profile = getProfile(kind);
-        return switch (kind) {
+        Device base = switch (kind) {
             case FRIDGE -> new Fridge(name, profile);
             case TV -> new TV(name, profile);
             case THERMOSTAT -> new Thermostat(name, profile);
@@ -37,6 +37,10 @@ public class DefaultDeviceFactory implements DeviceFactory {
             case IRRIGATION_SYSTEM -> new IrrigationSystem(name, profile);
             case AIR_PURIFIER -> new AirPurifier(name, profile);
         };
+
+        Device d = base;
+        d = new MeteringDecorator(d);
+        return d;
     }
 
     /**

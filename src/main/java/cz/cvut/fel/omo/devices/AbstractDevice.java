@@ -20,7 +20,6 @@ public abstract class AbstractDevice implements Device {
     protected boolean essential;
     protected Set<EventListener> listeners = new HashSet<>();
     protected DeviceState state = new IdleState();
-    protected double totalConsumption = 0;
     protected boolean poweredOn = false;
     protected Documentation documentation;
 
@@ -62,13 +61,12 @@ public abstract class AbstractDevice implements Device {
 
     public double consume() {
         if (!poweredOn) return 0.0;
-        double c = state != null ? state.consume(this) : consumption.getPerTick();
-        totalConsumption += c;
-        return c;
+
+        return consumption.getPerTick();
     }
     @Override
     public double getTotalConsumption() {
-        return totalConsumption;
+        return 0;
     }
 
     public void emitEvent(Event event) {

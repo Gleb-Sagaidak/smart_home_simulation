@@ -59,7 +59,7 @@ public abstract class DeviceDecorator implements Device {
     @Override
     public void subscribe(EventListener listener) { decoratedDevice.subscribe(listener); }
     @Override
-    public void accept(HouseVisitor visitor) { decoratedDevice.accept(visitor); }
+    public void accept(HouseVisitor visitor) { visitor.visit(this); }
     @Override
     public boolean isEssential() { return decoratedDevice.isEssential();}
 
@@ -70,5 +70,8 @@ public abstract class DeviceDecorator implements Device {
     public void perform(Action action, Person by) {
         decoratedDevice.perform(action, by);
     }
-
+    @Override
+    public double getTotalConsumption() {
+        return decoratedDevice.getTotalConsumption();
+    }
 }
