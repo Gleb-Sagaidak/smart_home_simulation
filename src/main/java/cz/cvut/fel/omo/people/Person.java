@@ -8,12 +8,21 @@ import cz.cvut.fel.omo.reports.HouseVisitor;
 import java.util.Objects;
 import java.util.UUID;
 
+/**
+ * Represents a human inhabitant of the smart home.
+ * Each person has a unique ID, a specific {@link Role}, and current location (Room).
+ */
 public class Person implements Placeable, Visitable {
     private final UUID id;
     private final String name;
     private Room room;
     private final Role role;
 
+    /**
+     * @param id unique identifier.
+     * @param name display name of the person.
+     * @param role family role (determines permissions).
+     */
     public Person(UUID id, String name, Role role) {
         this.id = Objects.requireNonNull(id);
         this.name = Objects.requireNonNull(name);
@@ -39,6 +48,9 @@ public class Person implements Placeable, Visitable {
         return room;
     }
 
+    /**
+     * Accepts a visitor for reporting purposes.
+     */
     @Override
     public void accept(HouseVisitor visitor) {
         visitor.visit(this);

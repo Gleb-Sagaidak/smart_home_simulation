@@ -1,6 +1,7 @@
 package cz.cvut.fel.omo.events;
 
 import java.util.Objects;
+
 /**
  * Identifies the origin of an {@link Event}.
  */

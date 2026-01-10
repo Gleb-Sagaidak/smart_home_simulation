@@ -14,15 +14,14 @@ import cz.cvut.fel.omo.domain.RoomType;
 import cz.cvut.fel.omo.people.Person;
 import cz.cvut.fel.omo.people.Role;
 
-import javax.print.DocFlavor;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+import java.util.logging.Logger;
+import java.util.logging.Level;
 
 /**
  * Loads Smart Home configuration from JSON file.
@@ -37,6 +36,7 @@ public final class DemoConfigLoader {
 
     /**
      * Load configuration from file path.
+     * @throws IOException if file is missing or invalid.
      */
     public SmartHomeAPI loadFromFile(String filePath) throws IOException {
         File file = new File(filePath);
@@ -52,13 +52,14 @@ public final class DemoConfigLoader {
      * Load configuration from classpath resource.
      */
     public SmartHomeAPI loadFromResource(String resourceName) throws IOException {
-        InputStream is = getClass().getClassLoader().getResourceAsStream(resourceName);
-        if (is == null) {
-            throw new IOException("Resource not found: " + resourceName);
-        }
+        try(InputStream is = getClass().getClassLoader().getResourceAsStream(resourceName)) {
+            if (is == null) {
+                throw new IOException("Resource not found: " + resourceName);
+            }
 
-        JsonNode root = mapper.readTree(is);
-        return buildFromJson(root);
+            JsonNode root = mapper.readTree(is);
+            return buildFromJson(root);
+        }
     }
 
     /**

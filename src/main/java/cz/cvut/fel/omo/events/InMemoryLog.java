@@ -1,10 +1,11 @@
 package cz.cvut.fel.omo.events;
 
-import jdk.jfr.consumer.EventStream;
-
 import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
+/**
+ * Thread-safe event storage backed by a concurrent queue.
+ */
 public class InMemoryLog implements EventStorage {
     private final Queue<Event> events = new ConcurrentLinkedQueue<>();
     @Override

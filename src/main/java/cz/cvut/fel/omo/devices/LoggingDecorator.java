@@ -10,7 +10,7 @@ public class LoggingDecorator extends DeviceDecorator {
 
     @Override
     public double getTotalConsumption() {
-        return getTotalConsumption();
+        return decoratedDevice.getTotalConsumption();
     }
 
     @Override

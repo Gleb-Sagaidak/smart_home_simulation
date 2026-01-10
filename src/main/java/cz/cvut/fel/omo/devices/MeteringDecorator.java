@@ -8,7 +8,7 @@ public class MeteringDecorator extends DeviceDecorator {
 
     @Override
     public double getTotalConsumption() {
-        return getTotalConsumption();
+        return decoratedDevice.getTotalConsumption();
     }
 
     @Override

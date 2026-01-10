@@ -20,7 +20,6 @@ public abstract class AbstractDevice implements Device {
     protected boolean essential;
     protected Set<EventListener> listeners = new HashSet<>();
     protected DeviceState state = new IdleState();
-    protected Documentation documentation;
     protected double totalConsumption = 0;
     protected boolean poweredOn = false;
 

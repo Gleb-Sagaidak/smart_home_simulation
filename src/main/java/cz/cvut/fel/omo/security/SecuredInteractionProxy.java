@@ -9,12 +9,6 @@ import java.util.Objects;
 
 public final class SecuredInteractionProxy {
 
-    public static final String TURN_ON = "TURN_ON";
-    public static final String TURN_OFF = "TURN_OFF";
-    public static final String BREAK_DEVICE = "BREAK_DEVICE";
-    public static final String REPAIR = "REPAIR";
-    public static final String CONSUME = "CONSUME";
-
     private final AccessControlService access;
 
     public SecuredInteractionProxy(AccessControlService access) {
@@ -23,32 +17,32 @@ public final class SecuredInteractionProxy {
 
     public void turnOn(Role role, DeviceKind deviceKind, Device device) {
         require(role, deviceKind, device);
-        access.check(role, deviceKind, TURN_ON);
+        access.check(role, deviceKind, DeviceAction.TURN_ON);
         device.turnOn();
     }
 
     public void turnOff(Role role, DeviceKind deviceKind, Device device) {
         require(role, deviceKind, device);
-        access.check(role, deviceKind, TURN_OFF);
+        access.check(role, deviceKind, DeviceAction.TURN_OFF);
         device.turnOff();
     }
 
     public void breakDevice(Role role, DeviceKind deviceKind, Device device) {
         require(role, deviceKind, device);
-        access.check(role, deviceKind, BREAK_DEVICE);
+        access.check(role, deviceKind, DeviceAction.BREAK_DEVICE);
         device.breakDevice();
     }
 
     public void repair(Role role, DeviceKind deviceKind, Device device, Person by) {
         require(role, deviceKind, device);
         Objects.requireNonNull(by, "by");
-        access.check(role, deviceKind, REPAIR);
+        access.check(role, deviceKind, DeviceAction.REPAIR);
         device.repair(by);
     }
 
     public double consume(Role role, DeviceKind deviceKind, Device device) {
         require(role, deviceKind, device);
-        access.check(role, deviceKind, CONSUME);
+        access.check(role, deviceKind, DeviceAction.CONSUME);
         return device.consume();
     }
 

@@ -111,11 +111,11 @@ public final class SimulationEngine {
             }
 
             if (device instanceof Fridge fridge) {
-                if (!api.getAccessControl().isAllowed(role, DeviceKind.FRIDGE, "CONSUME")) continue;
+                if (!api.getAccessControl().isAllowed(role, DeviceKind.FRIDGE, DeviceAction.CONSUME)) continue;
 
                 int amount = 1 + random.nextInt(3);
                 fridge.takeFood(amount);
-                tracker.recordDeviceAction(person, fridge, "CONSUME");
+                tracker.recordDeviceAction(person, fridge, DeviceAction.CONSUME);
 
                 if (!fridge.hasContent()) {
                     api.publishEvent(EventType.FRIDGE_EMPTY, EventSource.device(fridge.getId()), Priority.NORMAL);
@@ -124,15 +124,15 @@ public final class SimulationEngine {
             }
 
             boolean turnOn = random.nextBoolean();
-            String actionKey = turnOn ? "TURN_ON" : "TURN_OFF";
-            if (!api.getAccessControl().isAllowed(role, kind, actionKey)) continue;
+            DeviceAction action = turnOn ? DeviceAction.TURN_ON : DeviceAction.TURN_OFF;
+            if (!api.getAccessControl().isAllowed(role, kind, action)) continue;
 
             if (turnOn) {
                 api.turnOnDevice(role, device);
-                tracker.recordDeviceAction(person, device, "TURN_ON");
+                tracker.recordDeviceAction(person, device, DeviceAction.TURN_ON);
             } else {
                 api.turnOffDevice(role, device);
-                tracker.recordDeviceAction(person, device, "TURN_OFF");
+                tracker.recordDeviceAction(person, device, DeviceAction.TURN_OFF);
             }
             return true;
         }
