@@ -1,4 +1,6 @@
-package cz.cvut.fel.omo.devices;
+package cz.cvut.fel.omo.devices.factories;
+
+import cz.cvut.fel.omo.devices.*;
 
 /**
  * Standard implementation of the {@link DeviceFactory} interface.

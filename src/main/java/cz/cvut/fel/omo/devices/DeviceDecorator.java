@@ -1,5 +1,6 @@
 package cz.cvut.fel.omo.devices;
 
+import cz.cvut.fel.omo.devices.actions.Action;
 import cz.cvut.fel.omo.domain.Room;
 import cz.cvut.fel.omo.events.EventListener;
 import cz.cvut.fel.omo.people.Person;
@@ -42,6 +43,9 @@ public abstract class DeviceDecorator implements Device {
     public long getId() { return decoratedDevice.getId(); }
     @Override
     public String getName() { return decoratedDevice.getName(); }
+
+    @Override
+    public DeviceKind getKind() { return decoratedDevice.getKind(); }
     @Override
     public boolean hasContent() { return decoratedDevice.hasContent(); }
     @Override
@@ -58,4 +62,13 @@ public abstract class DeviceDecorator implements Device {
     public void accept(HouseVisitor visitor) { decoratedDevice.accept(visitor); }
     @Override
     public boolean isEssential() { return decoratedDevice.isEssential();}
+
+    public Device getDecoratedDevice() {
+        return decoratedDevice;
+    }
+    @Override
+    public void perform(Action action, Person by) {
+        decoratedDevice.perform(action, by);
+    }
+
 }

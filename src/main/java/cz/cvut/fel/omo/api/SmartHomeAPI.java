@@ -1,6 +1,8 @@
 package cz.cvut.fel.omo.api;
 
 import cz.cvut.fel.omo.devices.*;
+import cz.cvut.fel.omo.devices.actions.Action;
+import cz.cvut.fel.omo.devices.factories.DeviceFactory;
 import cz.cvut.fel.omo.devices.sports.SportEquipment;
 import cz.cvut.fel.omo.devices.sports.SportEquipmentPool;
 import cz.cvut.fel.omo.domain.*;
@@ -11,7 +13,6 @@ import cz.cvut.fel.omo.reports.ReportContext;
 import cz.cvut.fel.omo.reports.ReportService;
 import cz.cvut.fel.omo.reports.ReportType;
 import cz.cvut.fel.omo.security.AccessControlService;
-import cz.cvut.fel.omo.security.AccessPolicy;
 import cz.cvut.fel.omo.security.SecuredInteractionProxy;
 
 import java.io.IOException;
@@ -79,22 +80,22 @@ public final class SmartHomeAPI {
     }
 
     public void turnOnDevice(Role role, Device device) {
-        DeviceKind kind = inferDeviceKind(device);
+        DeviceKind kind = device.getKind();
         securedProxy.turnOn(role, kind, device);
     }
 
     public void turnOffDevice(Role role, Device device) {
-        DeviceKind kind = inferDeviceKind(device);
+        DeviceKind kind = device.getKind();
         securedProxy.turnOff(role, kind, device);
     }
 
     public void repairDevice(Role role, Device device, Person by) {
-        DeviceKind kind = inferDeviceKind(device);
+        DeviceKind kind = device.getKind();
         securedProxy.repair(role, kind, device, by);
     }
 
     public void performAction(Role role, Device device, Action action, Person by) {
-        DeviceKind kind = inferDeviceKind(device);
+        DeviceKind kind = device.getKind();
         securedProxy.perform(role, kind, device, action, by);
     }
 
@@ -177,25 +178,4 @@ public final class SmartHomeAPI {
         return eventStorage.size();
     }
 
-    private DeviceKind inferDeviceKind(Device device) {
-        String className = device.getClass().getSimpleName();
-        return switch (className) {
-            case "Fridge" -> DeviceKind.FRIDGE;
-            case "TV" -> DeviceKind.TV;
-            case "Thermostat" -> DeviceKind.THERMOSTAT;
-            case "VacuumCleaner" -> DeviceKind.VACUUM_CLEANER;
-            case "Window" -> DeviceKind.WINDOW;
-            case "Dishwasher" -> DeviceKind.DISH_WASHER;
-            case "IrrigationSystem" -> DeviceKind.IRRIGATION_SYSTEM;
-            case "AirPurifier" -> DeviceKind.AIR_PURIFIER;
-            default -> {
-                if (device instanceof DeviceDecorator) {
-                    throw new IllegalArgumentException(
-                            "Cannot infer DeviceKind from decorated device. Please use direct device reference."
-                    );
-                }
-                throw new IllegalArgumentException("Unknown device type: " + className);
-            }
-        };
-    }
 }

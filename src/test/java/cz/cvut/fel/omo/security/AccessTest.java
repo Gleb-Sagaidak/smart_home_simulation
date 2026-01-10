@@ -1,7 +1,7 @@
 package cz.cvut.fel.omo.security;
 
 import cz.cvut.fel.omo.devices.DeviceKind;
-import cz.cvut.fel.omo.devices.TvAction;
+import cz.cvut.fel.omo.devices.actions.TvAction;
 import cz.cvut.fel.omo.people.Role;
 import org.junit.jupiter.api.Test;
 
