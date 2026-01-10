@@ -22,6 +22,7 @@ public abstract class AbstractDevice implements Device {
     protected DeviceState state = new IdleState();
     protected double totalConsumption = 0;
     protected boolean poweredOn = false;
+    protected Documentation documentation;
 
     private static long idCounter = 0;
     private final DeviceKind kind;
