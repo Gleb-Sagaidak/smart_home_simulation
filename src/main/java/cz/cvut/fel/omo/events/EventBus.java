@@ -7,6 +7,10 @@ import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+/**
+ * Central pub-sub hub for dispatching events to registered listeners.
+ * Ensures isolation so one failing listener does not crash the bus.
+ */
 public class EventBus {
     private static final Logger LOG = Logger.getLogger(EventBus.class.getName());
     private final Set<EventListener> subscribers = new HashSet<>();
@@ -19,6 +23,11 @@ public class EventBus {
         if (listener == null) return;
         subscribers.remove(listener);
     }
+
+    /**
+     * Notifies all subscribers about the given event.
+     * Exceptions thrown by listeners are caught and logged.
+     */
     public void publish(Event event) {
         Objects.requireNonNull(event, "event");
         for (EventListener listener : subscribers) {

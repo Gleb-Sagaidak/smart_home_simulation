@@ -4,6 +4,10 @@ import java.time.Instant;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicLong;
 
+/**
+ * Represents a single system event (e.g., sensor reading, device error).
+ * Immutable and identified by a unique ID and timestamp.
+ */
 public class Event {
     private static final AtomicLong ID_SEQ = new AtomicLong(1);
     private final Long id;
@@ -24,6 +28,9 @@ public class Event {
         this(id, eventType, source, priority, Instant.now());
     }
 
+    /**
+     * Factory method to create a new event with an auto-generated ID.
+     */
     public static Event create(EventType eventType, EventSource source, Priority priority) {
         return new Event(ID_SEQ.getAndIncrement(), eventType, source, priority, Instant.now());
     }
