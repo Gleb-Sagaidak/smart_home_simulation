@@ -1,0 +1,36 @@
+EventReport
+EventReport:
+Total events: 10
+
+WIND_ALERT
+  Source: SYSTEM#0
+    Target: Automation: WindAutoCloser
+      - #2 at 2026-01-10T22:56:15.935012100Z (priority=HIGH)
+      - #8 at 2026-01-10T22:56:16.023548300Z (priority=HIGH)
+      - #9 at 2026-01-10T22:56:16.030545400Z (priority=HIGH)
+
+POWER_OUTAGE
+  Source: SYSTEM#0
+    Target: Automation: PowerOutageShutdown
+      - #6 at 2026-01-10T22:56:16.006367300Z (priority=CRITICAL)
+      - #7 at 2026-01-10T22:56:16.011542Z (priority=CRITICAL)
+
+BAD_AIR_QUALITY
+  Source: SYSTEM#0
+    Target: UNHANDLED
+      - #4 at 2026-01-10T22:56:15.986352700Z (priority=HIGH)
+
+TEMPERATURE_WARNING
+  Source: SYSTEM#0
+    Target: UNHANDLED
+      - #3 at 2026-01-10T22:56:15.979258700Z (priority=NORMAL)
+      - #5 at 2026-01-10T22:56:15.996281100Z (priority=NORMAL)
+
+DEVICE_ERROR
+  Source: #10 Kids TV [TV] (room: Kids Room)
+    Target: UNHANDLED
+      - #1 at 2026-01-10T22:56:15.912768Z (priority=HIGH)
+  Source: #5 Dyson [TV] (room: Living Room)
+    Target: UNHANDLED
+      - #10 at 2026-01-10T22:56:16.033544400Z (priority=HIGH)
+

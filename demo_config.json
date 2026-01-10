@@ -14,6 +14,10 @@
         {
           "name": "Living Room",
           "type": "LIVING_ROOM"
+        },
+        {
+          "name": "Dining Room",
+          "type": "DINING_ROOM"
         }
       ]
     },
@@ -96,6 +100,67 @@
       "name": "Kids TV",
       "floor": 1,
       "room": "Kids Room"
+    },
+    {
+      "kind": "FRIDGE",
+      "name": "Mini Fridge",
+      "floor": 0,
+      "room": "Dining Room",
+      "initialStock": 10
+    },
+    {
+      "kind": "DISH_WASHER",
+      "name": "Compact Dishwasher",
+      "floor": 0,
+      "room": "Dining Room"
+    },
+    {
+      "kind": "TV",
+      "name": "Dining Room TV",
+      "floor": 0,
+      "room": "Dining Room"
+    },
+    {
+      "kind": "TV",
+      "name": "Master Bedroom TV",
+      "floor": 1,
+      "room": "Master Bedroom"
+    },
+    {
+      "kind": "THERMOSTAT",
+      "name": "Upstairs Thermostat",
+      "floor": 1,
+      "room": "Master Bedroom"
+    },
+    {
+      "kind": "VACUUM_CLEANER",
+      "name": "Roomba",
+      "floor": 1,
+      "room": "Kids Room"
+    },
+    {
+      "kind": "AIR_PURIFIER",
+      "name": "Kids Room Air Purifier",
+      "floor": 1,
+      "room": "Kids Room"
+    },
+    {
+      "kind": "WINDOW",
+      "name": "Kitchen Window",
+      "floor": 0,
+      "room": "Kitchen"
+    },
+    {
+      "kind": "WINDOW",
+      "name": "Dining Room Window",
+      "floor": 0,
+      "room": "Dining Room"
+    },
+    {
+      "kind": "IRRIGATION_SYSTEM",
+      "name": "Backyard Drip Line",
+      "floor": 0,
+      "room": "Backyard"
     }
   ],
   "people": [
@@ -152,6 +217,18 @@
     {
       "type": "SkippingRope",
       "name": "Jump Rope",
+      "floor": 0,
+      "room": "Backyard"
+    },
+    {
+      "type": "Ball",
+      "name": "Basketball",
+      "floor": 0,
+      "room": "Backyard"
+    },
+    {
+      "type": "Bike",
+      "name": "Road Bike",
       "floor": 0,
       "room": "Backyard"
     }

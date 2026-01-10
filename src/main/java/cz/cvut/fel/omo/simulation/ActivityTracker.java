@@ -69,27 +69,7 @@ public final class ActivityTracker {
         return unmodifiableCopy(deviceUsesByPerson.getOrDefault(pid, Map.of()));
     }
 
-    public Map<Long, Map<String, Long>> getDeviceActionUses(Person person) {
-        UUID pid = rememberPerson(person);
-        Map<Long, Map<String, Long>> src = deviceActionUsesByPerson.getOrDefault(pid, Map.of());
 
-        Map<Long, Map<String, Long>> copy = new HashMap<>();
-        for (var e : src.entrySet()) {
-            copy.put(e.getKey(), unmodifiableCopy(e.getValue()));
-        }
-        return Collections.unmodifiableMap(copy);
-    }
-
-    public Map<Long, Long> getSportUses(Person person) {
-        UUID pid = rememberPerson(person);
-        return unmodifiableCopy(sportUsesByPerson.getOrDefault(pid, Map.of()));
-    }
-
-    public long getTotalActivities(Person person) {
-        long devices = getDeviceUses(person).values().stream().mapToLong(Long::longValue).sum();
-        long sports = getSportUses(person).values().stream().mapToLong(Long::longValue).sum();
-        return devices + sports;
-    }
 
     public Map<UUID, String> getPersonNames() {
         return Collections.unmodifiableMap(new HashMap<>(personNames));

@@ -25,6 +25,6 @@ public class Main {
         engine.runOneDay();
 
         System.out.println("Events logged: " + api.getEventCount());
-        api.generateAllReports(java.nio.file.Path.of("reports"));
+        api.generateAllReports(tracker, java.nio.file.Path.of("reports"));
     }
 }

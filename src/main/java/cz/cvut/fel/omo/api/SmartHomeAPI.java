@@ -14,6 +14,7 @@ import cz.cvut.fel.omo.reports.ReportService;
 import cz.cvut.fel.omo.reports.ReportType;
 import cz.cvut.fel.omo.security.AccessControlService;
 import cz.cvut.fel.omo.security.SecuredInteractionProxy;
+import cz.cvut.fel.omo.simulation.ActivityTracker;
 
 import java.io.IOException;
 import java.nio.file.Path;
@@ -136,10 +137,23 @@ public final class SmartHomeAPI {
         ReportContext context = new ReportContext(house, eventStorage, outputDir);
         return reportService.generate(type, context);
     }
+    /**
+     * Generates a report that may require activity statistics collected during simulation.
+     */
+    public Path generateReport(ReportType type, ActivityTracker activityTracker, Path outputDir) throws IOException {
+        ReportContext context = new ReportContext(house, eventStorage, activityTracker, outputDir);
+        return reportService.generate(type, context);
+    }
 
     public void generateAllReports(Path outputDir) throws IOException {
         for (ReportType type : ReportType.values()) {
             Path reportPath = generateReport(type, outputDir);
+            System.out.println("Generated report: " + reportPath);
+        }
+    }
+    public void generateAllReports(ActivityTracker activityTracker, Path outputDir) throws IOException {
+        for (ReportType type : ReportType.values()) {
+            Path reportPath = generateReport(type, activityTracker, outputDir);
             System.out.println("Generated report: " + reportPath);
         }
     }

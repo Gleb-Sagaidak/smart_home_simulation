@@ -1,6 +1,0 @@
-Events by priority
-Events by priority:
-LOW -> 2
-NORMAL -> 151
-HIGH -> 8
-CRITICAL -> 3

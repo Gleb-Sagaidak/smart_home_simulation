@@ -1,0 +1,52 @@
+HouseConfigurationReport
+HouseConfigurationReport:
+House
+  Floor 0 (rooms: 4)
+    Room "Backyard" (YARD) [people: 0, devices: 2]
+      Devices:
+        - #7 Garden Sprinkler [IRRIGATION_SYSTEM, essential=false] consumption=WATER 20,000 liters/tick
+        - #20 Backyard Drip Line [IRRIGATION_SYSTEM, essential=false] consumption=WATER 20,000 liters/tick
+    Room "Kitchen" (KITCHEN) [people: 1, devices: 3]
+      Members:
+        - Ann (MOTHER)
+      Devices:
+        - #1 Samsung Fridge [FRIDGE, essential=true] consumption=ELECTRICITY 0,150 kWh/tick
+        - #2 Bosch Dishwasher [DISH_WASHER, essential=false] consumption=WATER 12,000 liters/tick
+        - #18 Kitchen Window [WINDOW, essential=false] consumption=ELECTRICITY 0,000 kWh/tick
+          - Blinds: (not modeled as a separate entity)
+    Room "Living Room" (LIVING_ROOM) [people: 2, devices: 4]
+      Members:
+        - John (FATHER)
+        - George (GRANDPA)
+      Devices:
+        - #3 Living Room TV [TV, essential=false] consumption=ELECTRICITY 0,100 kWh/tick
+        - #4 Smart Thermostat [THERMOSTAT, essential=true] consumption=ELECTRICITY 0,010 kWh/tick
+        - #5 Dyson [TV, essential=false] consumption=ELECTRICITY 0,050 kWh/tick
+        - #6 Living Room Window [WINDOW, essential=false] consumption=ELECTRICITY 0,000 kWh/tick
+          - Blinds: (not modeled as a separate entity)
+    Room "Dining Room" (DINING_ROOM) [people: 0, devices: 4]
+      Devices:
+        - #11 Mini Fridge [FRIDGE, essential=true] consumption=ELECTRICITY 0,150 kWh/tick
+        - #12 Compact Dishwasher [DISH_WASHER, essential=false] consumption=WATER 12,000 liters/tick
+        - #13 Dining Room TV [TV, essential=false] consumption=ELECTRICITY 0,100 kWh/tick
+        - #19 Dining Room Window [WINDOW, essential=false] consumption=ELECTRICITY 0,000 kWh/tick
+          - Blinds: (not modeled as a separate entity)
+  Floor 1 (rooms: 3)
+    Room "Master Bedroom" (BEDROOM) [people: 1, devices: 4]
+      Members:
+        - Mary (GRANDMA)
+      Devices:
+        - #8 Bedroom Air Purifier [AIR_PURIFIER, essential=false] consumption=ELECTRICITY 0,030 kWh/tick
+        - #9 Bedroom Window [WINDOW, essential=false] consumption=ELECTRICITY 0,000 kWh/tick
+          - Blinds: (not modeled as a separate entity)
+        - #14 Master Bedroom TV [TV, essential=false] consumption=ELECTRICITY 0,100 kWh/tick
+        - #15 Upstairs Thermostat [THERMOSTAT, essential=true] consumption=ELECTRICITY 0,010 kWh/tick
+    Room "Kids Room" (BEDROOM) [people: 2, devices: 3]
+      Members:
+        - Tom (SON)
+        - Emma (DAUGHTER)
+      Devices:
+        - #10 Kids TV [TV, essential=false] consumption=ELECTRICITY 0,100 kWh/tick
+        - #16 Roomba [TV, essential=false] consumption=ELECTRICITY 0,050 kWh/tick
+        - #17 Kids Room Air Purifier [AIR_PURIFIER, essential=false] consumption=ELECTRICITY 0,030 kWh/tick
+    Room "Bathroom" (TOILET) [people: 0, devices: 0]

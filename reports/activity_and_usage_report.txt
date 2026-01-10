@@ -1,0 +1,106 @@
+ActivityAndUsageReport
+ActivityAndUsageReport:
+Ann (MOTHER) (room: Kitchen)
+  Used devices:
+    - #11 Mini Fridge [FRIDGE] (room: Dining Room) -> 47
+    - #4 Smart Thermostat [THERMOSTAT] (room: Living Room) -> 42
+    - #10 Kids TV [TV] (room: Kids Room) -> 42
+    - #18 Kitchen Window [WINDOW] (room: Kitchen) -> 41
+    - #8 Bedroom Air Purifier [AIR_PURIFIER] (room: Master Bedroom) -> 39
+    - #16 Roomba [TV] (room: Kids Room) -> 39
+    - #14 Master Bedroom TV [TV] (room: Master Bedroom) -> 38
+    - #12 Compact Dishwasher [DISH_WASHER] (room: Dining Room) -> 36
+    - #3 Living Room TV [TV] (room: Living Room) -> 35
+    - #15 Upstairs Thermostat [THERMOSTAT] (room: Master Bedroom) -> 34
+    - #17 Kids Room Air Purifier [AIR_PURIFIER] (room: Kids Room) -> 34
+    - #20 Backyard Drip Line [IRRIGATION_SYSTEM] (room: Backyard) -> 34
+    - #7 Garden Sprinkler [IRRIGATION_SYSTEM] (room: Backyard) -> 33
+    - #1 Samsung Fridge [FRIDGE] (room: Kitchen) -> 31
+    - #6 Living Room Window [WINDOW] (room: Living Room) -> 31
+    - #9 Bedroom Window [WINDOW] (room: Master Bedroom) -> 30
+    - #2 Bosch Dishwasher [DISH_WASHER] (room: Kitchen) -> 29
+    - #5 Dyson [TV] (room: Living Room) -> 29
+    - #19 Dining Room Window [WINDOW] (room: Dining Room) -> 29
+    - #13 Dining Room TV [TV] (room: Dining Room) -> 28
+  Summary: total uses=701, different devices used=20/20
+
+Emma (DAUGHTER) (room: Kids Room)
+  Used devices:
+    - #19 Dining Room Window [WINDOW] (room: Dining Room) -> 85
+    - #16 Roomba [TV] (room: Kids Room) -> 80
+    - #6 Living Room Window [WINDOW] (room: Living Room) -> 77
+    - #10 Kids TV [TV] (room: Kids Room) -> 76
+    - #3 Living Room TV [TV] (room: Living Room) -> 75
+    - #9 Bedroom Window [WINDOW] (room: Master Bedroom) -> 68
+    - #14 Master Bedroom TV [TV] (room: Master Bedroom) -> 67
+    - #5 Dyson [TV] (room: Living Room) -> 66
+    - #13 Dining Room TV [TV] (room: Dining Room) -> 66
+    - #18 Kitchen Window [WINDOW] (room: Kitchen) -> 61
+  Summary: total uses=721, different devices used=10/20
+
+George (GRANDPA) (room: Living Room)
+  Used devices:
+    - #11 Mini Fridge [FRIDGE] (room: Dining Room) -> 91
+    - #15 Upstairs Thermostat [THERMOSTAT] (room: Master Bedroom) -> 77
+    - #10 Kids TV [TV] (room: Kids Room) -> 74
+    - #13 Dining Room TV [TV] (room: Dining Room) -> 71
+    - #1 Samsung Fridge [FRIDGE] (room: Kitchen) -> 66
+    - #5 Dyson [TV] (room: Living Room) -> 66
+    - #16 Roomba [TV] (room: Kids Room) -> 66
+    - #4 Smart Thermostat [THERMOSTAT] (room: Living Room) -> 64
+    - #3 Living Room TV [TV] (room: Living Room) -> 63
+    - #14 Master Bedroom TV [TV] (room: Master Bedroom) -> 58
+  Summary: total uses=696, different devices used=10/20
+
+John (FATHER) (room: Living Room)
+  Used devices:
+    - #1 Samsung Fridge [FRIDGE] (room: Kitchen) -> 47
+    - #10 Kids TV [TV] (room: Kids Room) -> 43
+    - #3 Living Room TV [TV] (room: Living Room) -> 42
+    - #5 Dyson [TV] (room: Living Room) -> 41
+    - #9 Bedroom Window [WINDOW] (room: Master Bedroom) -> 40
+    - #12 Compact Dishwasher [DISH_WASHER] (room: Dining Room) -> 40
+    - #13 Dining Room TV [TV] (room: Dining Room) -> 40
+    - #7 Garden Sprinkler [IRRIGATION_SYSTEM] (room: Backyard) -> 39
+    - #11 Mini Fridge [FRIDGE] (room: Dining Room) -> 36
+    - #14 Master Bedroom TV [TV] (room: Master Bedroom) -> 36
+    - #2 Bosch Dishwasher [DISH_WASHER] (room: Kitchen) -> 35
+    - #16 Roomba [TV] (room: Kids Room) -> 35
+    - #4 Smart Thermostat [THERMOSTAT] (room: Living Room) -> 33
+    - #8 Bedroom Air Purifier [AIR_PURIFIER] (room: Master Bedroom) -> 33
+    - #17 Kids Room Air Purifier [AIR_PURIFIER] (room: Kids Room) -> 33
+    - #18 Kitchen Window [WINDOW] (room: Kitchen) -> 32
+    - #20 Backyard Drip Line [IRRIGATION_SYSTEM] (room: Backyard) -> 32
+    - #6 Living Room Window [WINDOW] (room: Living Room) -> 28
+    - #19 Dining Room Window [WINDOW] (room: Dining Room) -> 27
+    - #15 Upstairs Thermostat [THERMOSTAT] (room: Master Bedroom) -> 26
+  Summary: total uses=718, different devices used=20/20
+
+Mary (GRANDMA) (room: Master Bedroom)
+  Used devices:
+    - #3 Living Room TV [TV] (room: Living Room) -> 87
+    - #5 Dyson [TV] (room: Living Room) -> 83
+    - #14 Master Bedroom TV [TV] (room: Master Bedroom) -> 83
+    - #16 Roomba [TV] (room: Kids Room) -> 83
+    - #1 Samsung Fridge [FRIDGE] (room: Kitchen) -> 79
+    - #15 Upstairs Thermostat [THERMOSTAT] (room: Master Bedroom) -> 73
+    - #11 Mini Fridge [FRIDGE] (room: Dining Room) -> 72
+    - #4 Smart Thermostat [THERMOSTAT] (room: Living Room) -> 69
+    - #13 Dining Room TV [TV] (room: Dining Room) -> 69
+    - #10 Kids TV [TV] (room: Kids Room) -> 59
+  Summary: total uses=757, different devices used=10/20
+
+Tom (SON) (room: Kids Room)
+  Used devices:
+    - #10 Kids TV [TV] (room: Kids Room) -> 78
+    - #16 Roomba [TV] (room: Kids Room) -> 77
+    - #18 Kitchen Window [WINDOW] (room: Kitchen) -> 72
+    - #14 Master Bedroom TV [TV] (room: Master Bedroom) -> 70
+    - #3 Living Room TV [TV] (room: Living Room) -> 69
+    - #13 Dining Room TV [TV] (room: Dining Room) -> 69
+    - #9 Bedroom Window [WINDOW] (room: Master Bedroom) -> 68
+    - #5 Dyson [TV] (room: Living Room) -> 66
+    - #6 Living Room Window [WINDOW] (room: Living Room) -> 66
+    - #19 Dining Room Window [WINDOW] (room: Dining Room) -> 65
+  Summary: total uses=700, different devices used=10/20
+

@@ -1,0 +1,22 @@
+ConsumptionReport
+ConsumptionReport:
+#1 Samsung Fridge [FRIDGE] (room: Kitchen) -> ELECTRICITY: 115,200 kWh
+#2 Bosch Dishwasher [DISH_WASHER] (room: Kitchen) -> WATER: 7884,000 liters
+#3 Living Room TV [TV] (room: Living Room) -> ELECTRICITY: 81,300 kWh
+#4 Smart Thermostat [THERMOSTAT] (room: Living Room) -> ELECTRICITY: 6,740 kWh
+#5 Dyson [TV] (room: Living Room) -> ELECTRICITY: 54,300 kWh
+#6 Living Room Window [WINDOW] (room: Living Room) -> ELECTRICITY: 0,000 kWh
+#7 Garden Sprinkler [IRRIGATION_SYSTEM] (room: Backyard) -> WATER: 14380,000 liters
+#8 Bedroom Air Purifier [AIR_PURIFIER] (room: Master Bedroom) -> ELECTRICITY: 21,840 kWh
+#9 Bedroom Window [WINDOW] (room: Master Bedroom) -> ELECTRICITY: 0,000 kWh
+#10 Kids TV [TV] (room: Kids Room) -> ELECTRICITY: 67,000 kWh
+#11 Mini Fridge [FRIDGE] (room: Dining Room) -> ELECTRICITY: 128,850 kWh
+#12 Compact Dishwasher [DISH_WASHER] (room: Dining Room) -> WATER: 9456,000 liters
+#13 Dining Room TV [TV] (room: Dining Room) -> ELECTRICITY: 81,100 kWh
+#14 Master Bedroom TV [TV] (room: Master Bedroom) -> ELECTRICITY: 69,600 kWh
+#15 Upstairs Thermostat [THERMOSTAT] (room: Master Bedroom) -> ELECTRICITY: 7,840 kWh
+#16 Roomba [TV] (room: Kids Room) -> ELECTRICITY: 49,450 kWh
+#17 Kids Room Air Purifier [AIR_PURIFIER] (room: Kids Room) -> ELECTRICITY: 18,240 kWh
+#18 Kitchen Window [WINDOW] (room: Kitchen) -> ELECTRICITY: 0,000 kWh
+#19 Dining Room Window [WINDOW] (room: Dining Room) -> ELECTRICITY: 0,000 kWh
+#20 Backyard Drip Line [IRRIGATION_SYSTEM] (room: Backyard) -> WATER: 12480,000 liters
