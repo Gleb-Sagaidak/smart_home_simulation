@@ -36,6 +36,45 @@ public final class RandomEventGenerator {
     public RandomEventGenerator(SmartHomeAPI api, Random random) {
         this.api = Objects.requireNonNull(api, "api");
         this.random = Objects.requireNonNull(random, "random");
+
+        setProbabilities(0.002, 0.002, 0.0015, 0.0015, 0.0010, 0.0005, 0.0010, 0.0015);
+    }
+
+    /**
+     * Sets all event probabilities at once with validation.
+     *
+     * @throws IllegalArgumentException if any probability is not in range [0, 1]
+     */
+    public void setProbabilities(double windAlert, double powerOutage, double badAir,
+                                 double tempWarning, double deviceError, double lowBattery,
+                                 double windowOpened, double fridgeEmpty) {
+        this.pWindAlert = validateProbability(windAlert, "windAlert");
+        this.pPowerOutage = validateProbability(powerOutage, "powerOutage");
+        this.pBadAir = validateProbability(badAir, "badAir");
+        this.pTempWarning = validateProbability(tempWarning, "tempWarning");
+        this.pDeviceError = validateProbability(deviceError, "deviceError");
+        this.pLowBattery = validateProbability(lowBattery, "lowBattery");
+        this.pWindowOpened = validateProbability(windowOpened, "windowOpened");
+        this.pFridgeEmpty = validateProbability(fridgeEmpty, "fridgeEmpty");
+    }
+
+    /**
+     * Validates that a probability is in the valid range [0, 1].
+     *
+     * @param probability the probability to validate
+     * @param name the name of the probability (for error messages)
+     * @return the validated probability
+     * @throws IllegalArgumentException if probability is not in [0, 1]
+     */
+    private static double validateProbability(double probability, String name) {
+        if (probability < 0.0 || probability > 1.0) {
+            throw new IllegalArgumentException(
+                    name + " probability must be in range [0, 1], but was: " + probability);
+        }
+        if (Double.isNaN(probability)) {
+            throw new IllegalArgumentException(name + " probability cannot be NaN");
+        }
+        return probability;
     }
 
     /** @return number of events published for this tick */

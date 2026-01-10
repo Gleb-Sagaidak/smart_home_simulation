@@ -19,7 +19,6 @@ public abstract class AbstractDevice implements Device {
     protected boolean essential;
     protected Set<EventListener> listeners = new HashSet<>();
     protected DeviceState state = new IdleState();
-    protected Documentation documentation;
     protected double totalConsumption = 0;
     protected boolean poweredOn = false;
 
@@ -30,7 +29,6 @@ public abstract class AbstractDevice implements Device {
         this.name = Objects.requireNonNull(name);
         this.consumption = Objects.requireNonNull(consumption);
         this.essential = essential;
-        this.documentation = new Documentation("Manual for " + name);
     }
 
     private static synchronized long generateId() {
@@ -114,6 +112,29 @@ public abstract class AbstractDevice implements Device {
     }
 
     public void perform(Action a, Person by) {
+        if (a instanceof DeviceAction deviceAction) {
+            switch (deviceAction) {
+                case TURN_ON -> {
+                    System.out.println(getName() + " receiving TURN_ON command.");
+                    turnOn();
+                }
+                case TURN_OFF -> {
+                    System.out.println(getName() + " receiving TURN_OFF command.");
+                    turnOff();
+                }
+                case BREAK_DEVICE -> {
+                    System.out.println(getName() + " is breaking down!");
+                    breakDevice();
+                }
+                case REPAIR -> {
+                    System.out.println(getName() + " repair requested by " + (by != null ? by.getName() : "System"));
+                    repair(by);
+                }
+                case CONSUME -> {
+                    System.out.println(getName() + ": generic consume action triggered (no effect in base device).");
+                }
+            }
+        }
     }
 
     protected void notifyListeners() {

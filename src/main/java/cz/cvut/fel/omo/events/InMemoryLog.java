@@ -1,6 +1,5 @@
 package cz.cvut.fel.omo.events;
 
-import jdk.jfr.consumer.EventStream;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentLinkedQueue;
