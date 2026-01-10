@@ -12,16 +12,26 @@ import cz.cvut.fel.omo.events.EventType;
 import java.util.Objects;
 import java.util.logging.Logger;
 
+/**
+ * Automatically closes all windows when {@link EventType#WIND_ALERT} occurs.
+ * Acts as a safety mechanism to prevent damage during high winds.
+ */
 public final class WindAutoCloser implements EventListener {
 
     private static final Logger LOG = Logger.getLogger(WindAutoCloser.class.getName());
 
     private final House house;
 
+    /**
+     * @param house the house where windows should be managed.
+     */
     public WindAutoCloser(House house) {
         this.house = Objects.requireNonNull(house, "house");
     }
 
+    /**
+     * Scans the house and closes every {@link Window} instance if the event is a wind alert.
+     */
     @Override
     public void onEvent(Event event) {
         Objects.requireNonNull(event, "event");

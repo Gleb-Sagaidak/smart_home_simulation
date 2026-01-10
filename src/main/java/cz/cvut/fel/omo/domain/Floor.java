@@ -4,10 +4,16 @@ import cz.cvut.fel.omo.reports.HouseVisitor;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Represents a floor in the house containing multiple rooms.
+ */
 public class Floor implements Visitable {
     private final int level;
     private final List<Room> rooms = new ArrayList<>();
 
+    /**
+     * @param level the floor number (e.g., 0 for ground floor).
+     */
     public Floor(int level) {
         this.level = level;
     }
@@ -16,6 +22,9 @@ public class Floor implements Visitable {
         rooms.add(room);
     }
 
+    /**
+     * @return a defensive copy of the rooms on this floor.
+     */
     public List<Room> getRooms() {
         return new ArrayList<>(rooms);
     }
@@ -24,6 +33,9 @@ public class Floor implements Visitable {
         return level;
     }
 
+    /**
+     * Visits this floor and recursively visits all contained rooms.
+     */
     @Override
     public void accept(HouseVisitor visitor) {
         visitor.visit(this);
